@@ -44,3 +44,67 @@ py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -U pip
 pip install -r requirements.txt
+
+2) Запуск сервера
+python -m uvicorn app.main:app --reload
+
+
+Открыть в браузере:
+http://127.0.0.1:8000/
+
+Как пользоваться
+
+Добавьте/измените задачу через форму → "Сохранить (в Excel)"
+
+Нажмите "Запустить синхронизацию" → события появятся в Google Calendar
+
+Примечание по авторизации Google
+
+При первом запуске синхронизации откроется окно браузера Google OAuth.
+После входа появится файл token.json в корне проекта.
+
+
+---
+
+## 3) Команды PowerShell (всё, что вводить перед преподом)
+
+### А. Быстрая проверка, что ты в нужной папке и файлы на месте
+```powershell
+cd C:\programs\project
+
+Test-Path .\credentials.json
+Test-Path .\tasks.xlsx
+
+
+Оба должны вывести True.
+
+B. (Если окружение уже есть) запуск
+cd C:\programs\project
+.\.venv\Scripts\Activate.ps1
+python -m uvicorn app.main:app --reload
+
+C. (Если окружения нет или нужно “с нуля”)
+cd C:\programs\project
+
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+
+python -m pip install -U pip
+pip install -r requirements.txt
+
+python -m uvicorn app.main:app --reload
+
+D. Открыть сайт
+
+В браузере:
+
+http://127.0.0.1:8000/
+
+E. Если препод попросит показать API (Swagger)
+http://127.0.0.1:8000/docs
+
+F. Если препод попросит “проверить синхронизацию” без кнопки
+
+(через терминал)
+
+curl -Method POST http://127.0.0.1:8000/sync/poll
